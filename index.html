@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gửi Thảo iu dấu ❤️</title>
+    <style>
+        /* CSS: Giao diện trang web */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh; 
+            height: 100dvh; 
+            width: 100vw;
+            background: linear-gradient(135deg, #ffb199 0%, #ff0844 100%);
+            overflow: hidden; 
+            font-family: 'Arial', sans-serif;
+            
+            user-select: none; 
+            -webkit-user-select: none; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        #hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; 
+            z-index: 1;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -50px; 
+            color: #ffcccc;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8)) brightness(1.2);
+            animation: floatUp linear infinite;
+        }
+
+        .popup-board {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            width: 320px; 
+            max-width: 85%; 
+            box-sizing: border-box;
+            z-index: 10;
+            touch-action: none; 
+        }
+
+        #popup-2 { display: none; }
+
+        h1 { 
+            color: #ffffff; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3); 
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 8px;
+            font-size: 16px;
+            border-radius: 50px; 
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+            outline: none;
+            width: 100%; 
+            box-sizing: border-box;
+            position: relative;
+            z-index: 20;
+        }
+
+        .btn-right {
+            background: linear-gradient(45deg, #ff0844 0%, #ffb199 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 8, 68, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-right:hover {
+            transform: translateY(-3px) scale(1.02); 
+            box-shadow: 0 8px 20px rgba(255, 8, 68, 0.7);
+        }
+
+        .btn-wrong {
+            background: rgba(255, 255, 255, 0.4);
+            color: #333;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        #gallery-container {
+            display: none; 
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 20; 
+        }
+
+        .valentine-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px; 
+            width: 90%;
+            color: #ffffff;
+            text-shadow: 0 0 20px #ff0844, 2px 2px 5px rgba(0,0,0,0.5);
+            z-index: 100;
+            opacity: 0;
+            text-align: center;
+            animation: fadeInText 3s forwards; 
+        }
+
+        .couple-photo {
+            position: absolute;
+            width: 110px; 
+            height: auto;
+            border-radius: 12px;
+            border: 3px solid white; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            opacity: 0; 
+            z-index: 50; 
+        }
+
+        @media (max-width: 400px) {
+            h1 { font-size: 24px; }
+            .valentine-text { font-size: 32px; }
+            .couple-photo { width: 90px; }
+            .popup-board { padding: 25px 15px; }
+            button { padding: 10px 15px; font-size: 15px; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.9; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); } 
+        }
+
+        @keyframes fadeInText {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-bg"></div>
+
+    <audio id="bg-music" src="nhacnen.mp3" loop></audio>
+
+    <div id="popup-1" class="popup-board">
+        <h1>Anh hỏi thật, em có ghét anh không?</h1>
+        <button id="btn-wrong-1" class="btn-wrong">1. Ghét vãi lồn</button>
+        <button id="btn-right-1" class="btn-right">2. Em yêu anhhhh</button>
+    </div>
+
+    <div id="popup-2" class="popup-board">
+        <h1>Anh cũng yêu Thảo nhiều hihi</h1>
+        <button id="btn-right-2" class="btn-right">1. Em cũng yêu anh</button>
+        <button id="btn-wrong-2" class="btn-wrong">2. Em hong yêu anh</button>
+    </div>
+
+    <div id="gallery-container">
+        <h1 class="valentine-text">Hehe Happy Valentine<br>Thảoo iu cụaa anhh ❤️</h1>
+    </div>
+
+    <script>
+        /* --- 1. HỆ THỐNG ÂM THANH CHỐNG CHẶN TRÊN MOBILE --- */
+        let isMusicPlaying = false;
+        const bgMusic = document.getElementById('bg-music');
+
+        function startMusic() {
+            if (isMusicPlaying) return; // Nếu nhạc đang chạy rồi thì bỏ qua
+            
+            // Ép trình duyệt phát nhạc
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                // Phát thành công thì gỡ bỏ sự kiện chạm để không gọi lại nhiều lần
+                document.removeEventListener('click', startMusic);
+                document.removeEventListener('touchstart', startMusic);
+            }).catch((err) => {
+                // Nếu điện thoại vẫn chặn, kệ nó, lần chạm sau nó sẽ thử lại
+                console.log("Đợi người dùng chạm lần nữa...");
+            });
+        }
+
+        // Bắt mọi sự kiện chạm/click trên toàn bộ màn hình
+        document.addEventListener('click', startMusic);
+        document.addEventListener('touchstart', startMusic);
+
+        /* --- 2. HỆ THỐNG MƯA TRÁI TIM --- */
+        const heartsContainer = document.getElementById('hearts-bg');
+        function createHeartParticle() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            const heartSymbols = ['❤️', '💖', '💕'];
+            heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            heart.style.animationDuration = Math.random() * 4 + 5 + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 9000);
+        }
+        setInterval(createHeartParticle, 300);
+
+        /* --- 3. HỆ THỐNG BẢNG CHẠY TRỐN --- */
+        const popup1 = document.getElementById('popup-1');
+        const popup2 = document.getElementById('popup-2');
+        const galleryContainer = document.getElementById('gallery-container');
+        let slowMoveInterval; 
+
+        function movePopup(popupElement, isFast) {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const elW = popupElement.offsetWidth || 320; 
+            const elH = popupElement.offsetHeight || 250;
+
+            const minX = elW / 2 + 10;
+            const maxX = w - elW / 2 - 10;
+            const minY = elH / 2 + 10;
+            const maxY = h - elH / 2 - 10;
+
+            let randomX = w / 2;
+            let randomY = h / 2;
+
+            if (maxX > minX) randomX = Math.random() * (maxX - minX) + minX;
+            if (maxY > minY) randomY = Math.random() * (maxY - minY) + minY;
+
+            popupElement.style.transition = isFast ? 'all 0.25s ease-out' : 'all 4s linear'; 
+            popupElement.style.left = randomX + 'px';
+            popupElement.style.top = randomY + 'px';
+        }
+
+        setTimeout(() => movePopup(popup1, false), 100);
+        slowMoveInterval = setInterval(() => movePopup(popup1, false), 4000);
+
+        function handleDodge(e) {
+            if(e.cancelable) e.preventDefault(); 
+            const popupElement = this.closest('.popup-board'); 
+            movePopup(popupElement, true); 
+        }
+
+        const wrongButtons = document.querySelectorAll('.btn-wrong');
+        wrongButtons.forEach(btn => {
+            btn.addEventListener('pointerenter', handleDodge);
+            btn.addEventListener('touchstart', handleDodge, {passive: false}); 
+        });
+
+        /* --- 4. HỆ THỐNG XỬ LÝ NÚT ĐÚNG --- */
+        const btnRight1 = document.getElementById('btn-right-1');
+        const btnRight2 = document.getElementById('btn-right-2');
+
+        function handleRight1(e) {
+            if(e.cancelable) e.preventDefault(); 
+            clearInterval(slowMoveInterval);
+            popup1.style.display = 'none';
+            popup2.style.display = 'block';
+            
+            setTimeout(() => movePopup(popup2, false), 100);
+            slowMoveInterval = setInterval(() => movePopup(popup2, false), 4000);
+        }
+
+        function handleRight2(e) {
+            if(e.cancelable) e.preventDefault();
+            clearInterval(slowMoveInterval);
+            popup2.style.display = 'none';
+            galleryContainer.style.display = 'block';
+            showPhotos();
+        }
+
+        btnRight1.addEventListener('pointerdown', handleRight1);
+        btnRight2.addEventListener('pointerdown', handleRight2);
+
+        /* --- 5. HỆ THỐNG ẢNH TRÔI LƠ LỬNG --- */
+        function moveFloatingImage(img) {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const imgW = img.offsetWidth || 100;
+            const imgH = img.offsetHeight || 150;
+
+            const maxX = w - imgW - 20; 
+            const maxY = h - imgH - 20;
+
+            const randomX = Math.max(10, Math.random() * maxX);
+            const randomY = Math.max(10, Math.random() * maxY);
+
+            img.style.transition = 'left 15s linear, top 15s linear';
+            img.style.left = randomX + 'px';
+            img.style.top = randomY + 'px';
+        }
+
+        function showPhotos() {
+            const numberOfPhotos = 15; 
+            let photoNames = [];
+            for (let i = 1; i <= numberOfPhotos; i++) {
+                photoNames.push('anh' + i + '.jpg'); 
+            }
+
+            for (let i = 0; i < numberOfPhotos; i++) {
+                let img = document.createElement('img');
+                img.src = photoNames[i]; 
+                img.className = 'couple-photo'; 
+
+                let w = window.innerWidth;
+                let h = window.innerHeight;
+                img.style.top = (Math.random() * (h - 200) + 50) + 'px';
+                img.style.left = (Math.random() * (w - 150) + 20) + 'px';
+                
+                img.style.animation = `fadeIn 1s forwards ${i * 0.4}s`; 
+
+                galleryContainer.appendChild(img);
+
+                setTimeout(() => {
+                    moveFloatingImage(img); 
+                    setInterval(() => {
+                        moveFloatingImage(img);
+                    }, 15000);
+                }, (i * 400) + 1000); 
+            }
+        }
+    </script>
+</body>
+</html>
